@@ -130,3 +130,7 @@ for OpenFOAM case files; and nobody will do that!
 
 > To see what's supported by the parser, head over to 
 > [OpenFOAM grammar for Tree-Sitter](https://github.com/FoamScience/tree-sitter-foam)
+
+## License
+
+Under the [MIT license](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), at your option.
