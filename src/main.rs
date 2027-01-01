@@ -53,6 +53,7 @@ fn main() -> io::Result<()> {
         "punctuation",
         "string",
         "type",
+        "boolean",
     ];
 
     // This has to reflect the order of highlights
@@ -67,6 +68,7 @@ fn main() -> io::Result<()> {
         "hljs-punctuation",
         "hljs-string",
         "hljs-type",
+        "hljs-keyword",
     ];
 
     // This has to reflect the order of highlights
@@ -81,16 +83,18 @@ fn main() -> io::Result<()> {
         "o",
         "l+s",
         "kp",
+        "k",
     ];
 
 
 
     let mut highlighter = Highlighter::new();
     let mut foam_config = HighlightConfiguration::new(
-        tree_sitter_foam::language(),
-        tree_sitter_foam::HIGHLIGHTS_QUERY,
-        tree_sitter_foam::INJECTIONS_QUERY,
-        tree_sitter_foam::LOCALS_QUERY,
+        tree_sitter_foam::LANGUAGE.into(),
+        "foam",
+        include_str!("../queries/highlights.scm"),
+        include_str!("../queries/injections.scm"),
+        include_str!("../queries/locals.scm"),
     ).unwrap();
 
     
@@ -100,6 +104,7 @@ fn main() -> io::Result<()> {
     let highlights = highlighter.highlight(
         &foam_config,
         source,
+        None,
         None,
         |_| None
     ).unwrap();
